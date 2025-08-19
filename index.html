@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Survival Assistant - Wireframes</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+            font-weight: 700;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #7f8c8d;
+            margin-bottom: 40px;
+            font-size: 1.2em;
+        }
+        
+        .wireframes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .phone-frame {
+            background: #2c3e50;
+            border-radius: 35px;
+            padding: 25px 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            position: relative;
+            max-width: 320px;
+            margin: 0 auto;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .phone-frame:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+        
+        .phone-frame::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 6px;
+            background: #34495e;
+            border-radius: 3px;
+        }
+        
+        .screen {
+            background: #ecf0f1;
+            border-radius: 25px;
+            padding: 20px;
+            min-height: 580px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .screen-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            text-align: center;
+            border-bottom: 2px solid #e74c3c;
+            padding-bottom: 10px;
+        }
+        
+        .status-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            color: #7f8c8d;
+            margin-bottom: 20px;
+            padding: 0 5px;
+        }
+        
+        .nav-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding: 15px;
+            background: #3498db;
+            border-radius: 15px;
+            color: white;
+        }
+        
+        .nav-title {
+            font-size: 16px;
+            font-weight: 600;
+        }
+        
+        .menu-icon, .settings-icon {
+            width: 24px;
+            height: 24px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        
+        .menu-icon:hover, .settings-icon:hover {
+            background: rgba(255,255,255,0.5);
+        }
+        
+        .disaster-selector {
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            border: 2px dashed #bdc3c7;
+        }
+        
+        .disaster-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+        
+        .disaster-btn {
+            padding: 8px 12px;
+            border: 1px solid #e74c3c;
+            border-radius: 8px;
+            background: white;
+            color: #e74c3c;
+            font-size: 12px;
+            text-align: center;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .disaster-btn.active, .disaster-btn:hover {
+            background: #e74c3c;
+            color: white;
+            transform: scale(1.05);
+        }
+        
+        .camera-viewfinder {
+            width: 100%;
+            height: 200px;
+            background: #34495e;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        
+        .viewfinder-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 150px;
+            height: 150px;
+            border: 3px dashed #3498db;
+            border-radius: 10px;
+            animation: scan 3s infinite;
+        }
+        
+        @keyframes scan {
+            0%, 100% { border-color: #3498db; }
+            50% { border-color: #e74c3c; }
+        }
+        
+        .camera-hint {
+            position: absolute;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #bdc3c7;
+            font-size: 12px;
+            text-align: center;
+        }
+        
+        .camera-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            margin-bottom: 20px;
+        }
+        
+        .capture-btn {
+            width: 70px;
+            height: 70px;
+            background: #e74c3c;
+            border-radius: 50%;
+            border: 5px solid white;
+            box-shadow: 0 4px 15px rgba(231, 76, 60, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .capture-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(231, 76, 60, 0.5);
+        }
+        
+        .gallery-btn, .flash-btn {
+            width: 45px;
+            height: 45px;
+            background: #95a5a6;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .gallery-btn:hover, .flash-btn:hover {
+            background: #7f8c8d;
+            transform: scale(1.1);
+        }
+        
+        .detected-objects {
+            background: #d5edda;
+            border: 1px solid #c3e6cb;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 15px;
+            animation: slideInUp 0.5s ease;
+        }
+        
+        @keyframes slideInUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        .object-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        
+        .object-tag {
+            background: #28a745;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 500;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        
+        .confidence-score {
+            background: #17a2b8;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 10px;
+            font-size: 10px;
+            margin-left: 5px;
+        }
+        
+        .survival-tips {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 15px;
+            animation: slideInLeft 0.5s ease;
+        }
+        
+        @keyframes slideInLeft {
+            from { transform: translateX(-20px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        .tip-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .priority-badge {
+            background: #dc3545;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 10px;
+            font-weight: 600;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-5px); }
+            60% { transform: translateY(-3px); }
+        }
+        
+        .priority-badge.medium {
+            background: #ffc107;
+            color: #212529;
+            animation: none;
+        }
+        
+        .priority-badge.low {
+            background: #28a745;
+            animation: none;
+        }
+        
+        .tip-content {
+            font-size: 13px;
+            line-height: 1.4;
+            color: #856404;
+        }
+        
+        .action-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .btn-primary {
+            background: #3498db;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+        }
+        
+        .btn-primary:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+        }
+        
+        .btn-secondary {
+            background: #95a5a6;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+        }
+        
+        .btn-secondary:hover {
+            background: #7f8c8d;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(149, 165, 166, 0.3);
+        }
+        
+        .step-list {
+            list-style: none;
+            padding: 0;
+            margin: 15px 0;
+            counter-reset: step-counter;
+        }
+        
+        .step-list li {
+            background: #f8f9fa;
+            padding: 12px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            border-left: 4px solid #3498db;
+            font-size: 13px;
+            position: relative;
+            padding-left: 40px;
+            animation: slideInRight 0.5s ease;
+            animation-fill-mode: both;
+        }
+        
+        .step-list li:nth-child(1) { animation-delay: 0.1s; }
+        .step-list li:nth-child(2) { animation-delay: 0.2s; }
+        .step-list li:nth-child(3) { animation-delay: 0.3s; }
+        .step-list li:nth-child(4) { animation-delay: 0.4s; }
+        .step-list li:nth-child(5) { animation-delay: 0.5s; }
+        
+        @keyframes slideInRight {
+            from { transform: translateX(20px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        .step-list li::before {
+            content: counter(step-counter);
+            counter-increment: step-counter;
+            position: absolute;
+            left: 12px;
+            top: 12px;
+            background: #3498db;
+            color: white;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: bold;
+        }
+        
+        .emergency-tools {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 10px;
+            margin: 20px 0;
+        }
+        
+        .tool-btn {
+            padding: 15px 10px;
+            background: #2c3e50;
+            color: white;
+            border-radius: 12px;
+            text-align: center;
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .tool-btn:hover {
+            background: #34495e;
+            transform: scale(1.05);
+        }
+        
+        .tool-btn.active {
+            background: #e74c3c;
+            animation: glow 2s infinite alternate;
+        }
+        
+        @keyframes glow {
+            from { box-shadow: 0 0 5px rgba(231, 76, 60, 0.5); }
+            to { box-shadow: 0 0 20px rgba(231, 76, 60, 0.8); }
+        }
+        
+        .settings-section {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 12px;
+        }
+        
+        .settings-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+        
+        .settings-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #dee2e6;
+        }
+        
+        .settings-item:last-child {
+            border-bottom: none;
+        }
+        
+        .toggle {
+            width: 40px;
+            height: 22px;
+            background: #dee2e6;
+            border-radius: 11px;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .toggle.on {
+            background: #28a745;
+        }
+        
+        .toggle::after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 18px;
+            height: 18px;
+            background: white;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        
+        .toggle.on::after {
+            left: 20px;
+        }
+
+        .architecture-section {
+            margin-top: 50px;
+            padding: 30px;
+            background: #f8f9fa;
+            border-radius: 15px;
+        }
+        
+        .architecture-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .diagram-section {
+            margin-top: 30px;
+            padding: 30px;
+            background: #ffffff;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+        .diagram-title {
+            font-size: 22px;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        .diagram-subtitle {
+            text-align: center;
+            color: #7f8c8d;
+            margin-bottom: 20px;
+            font-size: 13px;
+        }
+        .diagram-container {
+            overflow-x: auto;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            border: 1px solid #ecf0f1;
+        }
+        .diagram-container svg {
+            min-width: 980px;
+        }
+        .node {
+            fill: #ffffff;
+            stroke: #3498db;
+            stroke-width: 2;
+            rx: 8; ry: 8;
+            filter: drop-shadow(0 2px 6px rgba(0,0,0,0.08));
+        }
+        .node.critical { stroke: #e74c3c; }
+        .node.storage { stroke: #27ae60; }
+        .node.service { stroke: #8e44ad; }
+        .label { font: 12px 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; fill: #2c3e50; }
+        .label.small { font-size: 11px; fill: #7f8c8d; }
+        .arrow { stroke: #95a5a6; stroke-width: 2; marker-end: url(#arrowhead); }
+        .legend rect { fill: #fff; stroke: #ecf0f1; }
+        .legend .key { display: inline-block; width: 12px; height: 12px; margin-right: 6px; border-radius: 3px; }
+        .key-blue { border: 2px solid #3498db; }
+        .key-red { border: 2px solid #e74c3c; }
+        .key-green { border: 2px solid #27ae60; }
+        .key-purple { border: 2px solid #8e44ad; }
+        
+        /* New: Sequence & ERD styles */
+        .sequence-title, .erd-title { text-align: center; font-size: 20px; color: #2c3e50; margin: 0 0 8px 0; font-weight: 600; }
+        .sequence-subtitle, .erd-subtitle { text-align: center; color: #7f8c8d; font-size: 13px; margin-bottom: 14px; }
+        .sequence-container, .erd-container { overflow-x: auto; padding: 10px; background: #f8f9fa; border-radius: 12px; border: 1px solid #ecf0f1; }
+        .sequence-container svg, .erd-container svg { min-width: 980px; }
+        .swimlane { fill: #ecf0f1; rx: 8; }
+        .actor { fill: #ffffff; stroke: #3498db; stroke-width: 2; rx: 8; }
+        .lifeline { stroke: #bdc3c7; stroke-dasharray: 5 5; }
+        .message { stroke: #7f8c8d; stroke-width: 2; marker-end: url(#arrowheadSeq); }
+        .activation { fill: #d6eaf8; stroke: #3498db; stroke-width: 1; }
+        .erd-entity { fill: #ffffff; stroke: #2ecc71; stroke-width: 2; rx: 8; }
+        .erd-header { fill: #eafaf1; }
+        .erd-attr { font: 12px 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; fill: #2c3e50; }
+        .erd-rel { stroke: #95a5a6; stroke-width: 2; marker-end: url(#arrowheadERD); }
+        
+        /* New: Actions and Print Styles */
+        .diagram-actions { display: flex; justify-content: flex-end; margin: 8px 0 12px; gap: 8px; }
+        .download-btn {
+            background: #3498db;
+            color: #fff;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 12px;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+        .download-btn:hover { background: #2980b9; }
+        .print-toolbar {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #2c3e50;
+            color: #fff;
+            padding: 10px 14px;
+            border-radius: 10px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            z-index: 1100;
+        }
+        @media print {
+            @page { size: A4 landscape; margin: 12mm; }
+            body { background: #fff !important; padding: 0; }
+            .container { box-shadow: none !important; padding: 0 6mm; }
+            .interactive-demo, .print-toolbar { display: none !important; }
+            .diagram-container { overflow: visible !important; background: #fff; border: none; }
+            .architecture-section, .diagram-section { break-inside: avoid; page-break-inside: avoid; margin: 0 0 10mm 0; }
+            .wireframes-grid { display: none; } /* Focus print on architecture/diagrams */
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🆘 AI Survival Assistant</h1>
+        <p class="subtitle">Mobile App Wireframes & System Architecture</p>
+        
+        <div class="wireframes-grid">
+            <!-- Screen 1: Home/Dashboard -->
+            <div class="phone-frame" onclick="animateScreen(this)">
+                <div class="screen">
+                    <div class="status-bar">
+                        <span>9:41</span>
+                        <span>📶 🔋 100%</span>
+                    </div>
+                    <div class="nav-header">
+                        <div class="menu-icon" onclick="showMenu(event)">☰</div>
+                        <div class="nav-title">Survival Assistant</div>
+                        <div class="settings-icon" onclick="showSettings(event)">⚙️</div>
+                    </div>
+                    
+                    <div class="disaster-selector">
+                        <h4 style="margin: 0 0 10px 0; font-size: 14px; color: #2c3e50;">Select Disaster Type</h4>
+                        <div class="disaster-buttons">
+                            <div class="disaster-btn active" onclick="selectDisaster(this)">🏠 Earthquake</div>
+                            <div class="disaster-btn" onclick="selectDisaster(this)">🌊 Flood</div>
+                            <div class="disaster-btn" onclick="selectDisaster(this)">🔥 Wildfire</div>
+                            <div class="disaster-btn" onclick="selectDisaster(this)">🌪️ Storm</div>
+                        </div>
+                    </div>
+                    
+                    <div class="camera-viewfinder">
+                        <div class="viewfinder-overlay"></div>
+                        <div class="camera-hint">Point camera at available objects</div>
+                    </div>
+                    
+                    <div class="camera-controls">
+                        <div class="gallery-btn" onclick="openGallery()">📷</div>
+                        <div class="capture-btn" onclick="captureImage()">📸</div>
+                        <div class="flash-btn" onclick="toggleFlash(this)">⚡</div>
+                    </div>
+                    
+                    <div class="emergency-tools">
+                        <div class="tool-btn" onclick="toggleTool(this)">🔦 Flashlight</div>
+                        <div class="tool-btn" onclick="toggleTool(this)">🆘 SOS</div>
+                        <div class="tool-btn" onclick="toggleTool(this)">📍 Location</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Screen 2: Object Detection Results -->
+            <div class="phone-frame" onclick="animateScreen(this)">
+                <div class="screen">
+                    <div class="status-bar">
+                        <span>9:42</span>
+                        <span>📶 🔋 98%</span>
+                    </div>
+                    <div class="nav-header">
+                        <div class="menu-icon" onclick="goBack(event)">←</div>
+                        <div class="nav-title">Objects Detected</div>
+                        <div class="settings-icon" onclick="refreshDetection(event)">🔄</div>
+                    </div>
+                    
+                    <div class="detected-objects">
+                        <h4 style="margin: 0 0 10px 0; color: #155724; font-size: 14px;">✅ Found 6 useful items:</h4>
+                        <div class="object-list">
+                            <div class="object-tag">Water Bottle<span class="confidence-score">95%</span></div>
+                            <div class="object-tag">Knife<span class="confidence-score">89%</span></div>
+                            <div class="object-tag">Rope<span class="confidence-score">92%</span></div>
+                            <div class="object-tag">Flashlight<span class="confidence-score">96%</span></div>
+                            <div class="object-tag">Blanket<span class="confidence-score">78%</span></div>
+                            <div class="object-tag">Phone<span class="confidence-score">99%</span></div>
+                        </div>
+                    </div>
+                    
+                    <div class="survival-tips">
+                        <div class="tip-header">
+                            <h4 style="margin: 0; color: #856404; font-size: 14px;">💡 Immediate Actions</h4>
+                            <span class="priority-badge">HIGH</span>
+                        </div>
+                        <div class="tip-content">
+                            With these items, you can create emergency shelter and ensure water safety. Priority: secure water source first.
+                        </div>
+                    </div>
+                    
+                    <div class="survival-tips">
+                        <div class="tip-header">
+                            <h4 style="margin: 0; color: #856404; font-size: 14px;">🏠 Shelter Strategy</h4>
+                            <span class="priority-badge medium">MEDIUM</span>
+                        </div>
+                        <div class="tip-content">
+                            Use blanket with rope to create lean-to shelter. Phone flashlight for visibility during setup.
+                        </div>
+                    </div>
+                    
+                    <div class="action-buttons">
+                        <div class="btn-primary" onclick="showDetailedSteps()">View Detailed Steps</div>
+                        <div class="btn-secondary" onclick="takeNewPhoto()">Take New Photo</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Screen 3: Detailed Survival Instructions -->
+            <div class="phone-frame" onclick="animateScreen(this)">
+                <div class="screen">
+                    <div class="status-bar">
+                        <span>9:43</span>
+                        <span>📶 🔋 96%</span>
+                    </div>
+                    <div class="nav-header">
+                        <div class="menu-icon" onclick="goBack(event)">←</div>
+                        <div class="nav-title">Water Purification</div>
+                        <div class="settings-icon" onclick="bookmarkStep(event)">🔖</div>
+                    </div>
+                    
+                    <div class="survival-tips">
+                        <div class="tip-header">
+                            <h4 style="margin: 0; color: #856404; font-size: 14px;">💧 Using: Water Bottle + Heat Source</h4>
+                            <span class="priority-badge">CRITICAL</span>
+                        </div>
+                        <div class="tip-content">
+                            Emergency water purification method for contaminated water sources.
+                        </div>
+                    </div>
+                    
+                    <ul class="step-list">
+                        <li>Fill water bottle with contaminated water, leaving 2 inches at top</li>
+                        <li>Remove bottle cap and place bottle near heat source (fire/stove)</li>
+                        <li>Heat until water reaches rolling boil for 3+ minutes</li>
+                        <li>Let cool completely before drinking. Boiling kills bacteria and viruses</li>
+                        <li>If no heat source: Use cloth to filter, then add purification tablets</li>
+                    </ul>
+                    
+                    <div class="survival-tips">
+                        <div class="tip-header">
+                            <h4 style="margin: 0; color: #856404; font-size: 14px;">⚠️ Additional Notes</h4>
+                            <span class="priority-badge low">LOW</span>
+                        </div>
+                        <div class="tip-content">
+                            Monitor for signs of contamination. Consult local guidelines if available.
+                        </div>
+                    </div>
+                    
+                    <div class="action-buttons">
+                        <div class="btn-primary" onclick="nextStep()">Next Tip</div>
+                        <div class="btn-secondary" onclick="goBack()">Back to Results</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="architecture-section">
+            <h2 class="architecture-title">System Architecture</h2>
+            
+            <!-- Detailed System Architecture Diagram (SVG) -->
+            <div class="diagram-section">
+                <h2 class="diagram-title">Detailed System Architecture Diagram</h2>
+                <p class="diagram-subtitle">React Native + On-Device YOLO (ONNX Runtime) with offline data and sensors</p>
+                <div class="diagram-container">
+                    <svg id="system-arch-svg" width="1200" height="560" viewBox="0 0 1200 560" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+                                <polygon points="0 0, 10 3.5, 0 7" fill="#95a5a6" />
+                            </marker>
+                        </defs>
+
+                        <!-- UI Layer -->
+                        <rect x="40" y="40" width="1120" height="110" fill="#ecf0f1" rx="10"/>
+                        <text x="50" y="60" class="label small">UI Layer (React Native)</text>
+
+                        <rect class="node" x="60" y="75" width="180" height="60" />
+                        <text class="label" x="70" y="105">Home / Camera</text>
+
+                        <rect class="node" x="260" y="75" width="200" height="60" />
+                        <text class="label" x="270" y="105">Detection Screen</text>
+
+                        <rect class="node" x="480" y="75" width="210" height="60" />
+                        <text class="label" x="490" y="105">Guidance Screen</text>
+
+                        <rect class="node" x="710" y="75" width="180" height="60" />
+                        <text class="label" x="720" y="105">Emergency Tools</text>
+
+                        <rect class="node" x="910" y="75" width="230" height="60" />
+                        <text class="label" x="920" y="105">TTS / Localization</text>
+
+                        <!-- Camera & Inference Pipeline -->
+                        <rect x="40" y="180" width="1120" height="160" fill="#ecf0f1" rx="10"/>
+                        <text x="50" y="200" class="label small">On-Device Inference Pipeline</text>
+
+                        <rect class="node service" x="60" y="220" width="190" height="80" />
+                        <text class="label" x="70" y="255">VisionCamera</text>
+                        <text class="label small" x="70" y="275">Frame Processor</text>
+
+                        <rect class="node service" x="270" y="220" width="200" height="80" />
+                        <text class="label" x="280" y="255">Preprocess</text>
+                        <text class="label small" x="280" y="275">Resize, normalize</text>
+
+                        <rect class="node critical" x="490" y="220" width="220" height="80" />
+                        <text class="label" x="500" y="255">YOLO Inference</text>
+                        <text class="label small" x="500" y="275">ONNX Runtime (int8)</text>
+
+                        <rect class="node service" x="730" y="220" width="200" height="80" />
+                        <text class="label" x="740" y="255">Postprocess</text>
+                        <text class="label small" x="740" y="275">NMS, thresholding</text>
+
+                        <rect class="node" x="950" y="220" width="190" height="80" />
+                        <text class="label" x="960" y="255">Detected Objects</text>
+                        <text class="label small" x="960" y="275">labels + scores + boxes</text>
+
+                        <!-- Arrows for pipeline -->
+                        <line class="arrow" x1="250" y1="260" x2="270" y2="260" />
+                        <line class="arrow" x1="470" y1="260" x2="490" y2="260" />
+                        <line class="arrow" x1="710" y1="260" x2="730" y2="260" />
+                        <line class="arrow" x1="930" y1="260" x2="950" y2="260" />
+
+                        <!-- Context & Strategy Engine -->
+                        <rect x="40" y="360" width="1120" height="120" fill="#ecf0f1" rx="10"/>
+                        <text x="50" y="380" class="label small">Context & Strategy Engine</text>
+
+                        <rect class="node service" x="60" y="400" width="220" height="60" />
+                        <text class="label" x="70" y="430">Context Aggregator</text>
+                        <text class="label small" x="70" y="447">Disaster + Sensors + Objects</text>
+
+                        <rect class="node service" x="300" y="400" width="260" height="60" />
+                        <text class="label" x="310" y="430">Strategy Selector</text>
+                        <text class="label small" x="310" y="447">Rules/heuristics mapping</text>
+
+                        <rect class="node storage" x="580" y="400" width="240" height="60" />
+                        <text class="label" x="590" y="430">Offline Data Store</text>
+                        <text class="label small" x="590" y="447">JSON → SQLite (later)</text>
+
+                        <rect class="node" x="840" y="400" width="320" height="60" />
+                        <text class="label" x="850" y="430">Guidance Output</text>
+                        <text class="label small" x="850" y="447">Steps, priorities, TTS</text>
+
+                        <!-- Arrows for context engine -->
+                        <line class="arrow" x1="280" y1="430" x2="300" y2="430" />
+                        <line class="arrow" x1="560" y1="430" x2="580" y2="430" />
+                        <line class="arrow" x1="820" y1="430" x2="840" y2="430" />
+
+                        <!-- External inputs (sensors) -->
+                        <rect class="node" x="60" y="510" width="220" height="36" />
+                        <text class="label small" x="70" y="533">Sensors: GPS, Accelerometer, Barometer</text>
+                        <line class="arrow" x1="170" y1="510" x2="170" y2="460" />
+
+                        <!-- Legend -->
+                        <g class="legend" transform="translate(980, 510)">
+                            <rect x="0" y="-28" width="210" height="32" rx="6" />
+                            <g transform="translate(8,-8)">
+                                <rect class="key key-blue" x="0" y="0" width="12" height="12" />
+                                <text class="label small" x="18" y="10">UI / Data Nodes</text>
+                                <rect class="key key-red" x="110" y="0" width="12" height="12" />
+                                <text class="label small" x="128" y="10">Model</text>
+                            </g>
+                            <g transform="translate(8,12)">
+                                <rect class="key key-purple" x="0" y="0" width="12" height="12" />
+                                <text class="label small" x="18" y="10">Services</text>
+                                <rect class="key key-green" x="110" y="0" width="12" height="12" />
+                                <text class="label small" x="128" y="10">Storage</text>
+                            </g>
+                        </g>
+                    </svg>
+                </div>
+            </div>
+            
+            <!-- New: Sequence Diagram -->
+            <div class="diagram-section">
+                <h3 class="sequence-title">Sequence Diagram: Capture → Detect → Advise</h3>
+                <p class="sequence-subtitle">User flow from camera capture through on-device YOLO inference to guidance output</p>
+                <div class="sequence-container">
+                    <svg id="sequence-svg" width="1200" height="520" viewBox="0 0 1200 520" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <marker id="arrowheadSeq" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+                                <polygon points="0 0, 10 3.5, 0 7" fill="#7f8c8d" />
+                            </marker>
+                        </defs>
+
+                        <!-- Swimlane background -->
+                        <rect class="swimlane" x="20" y="40" width="1160" height="440" />
+
+                        <!-- Actors -->
+                        <g transform="translate(80,20)">
+                            <rect class="actor" x="-40" y="0" width="160" height="30" />
+                            <text class="label" x="-30" y="20">User / UI</text>
+                            <line class="lifeline" x1="40" y1="30" x2="40" y2="470" />
+                        </g>
+                        <g transform="translate(360,20)">
+                            <rect class="actor" x="-60" y="0" width="200" height="30" />
+                            <text class="label" x="-50" y="20">Camera & Frame Proc</text>
+                            <line class="lifeline" x1="40" y1="30" x2="40" y2="470" />
+                        </g>
+                        <g transform="translate(640,20)">
+                            <rect class="actor" x="-60" y="0" width="200" height="30" />
+                            <text class="label" x="-50" y="20">YOLO Inference (ORT)</text>
+                            <line class="lifeline" x1="40" y1="30" x2="40" y2="470" />
+                        </g>
+                        <g transform="translate(920,20)">
+                            <rect class="actor" x="-60" y="0" width="220" height="30" />
+                            <text class="label" x="-50" y="20">Context & Strategy</text>
+                            <line class="lifeline" x1="40" y1="30" x2="40" y2="470" />
+                        </g>
+
+                        <!-- Messages -->
+                        <line class="message" x1="120" y1="90" x2="400" y2="90" />
+                        <text class="label small" x="180" y="85">Open Camera / Start Stream</text>
+
+                        <rect class="activation" x="360" y="90" width="20" height="320" />
+                        <line class="message" x1="400" y1="140" x2="680" y2="140" />
+                        <text class="label small" x="420" y="135">Frame → Preprocess</text>
+
+                        <rect class="activation" x="640" y="140" width="20" height="190" />
+                        <line class="message" x1="680" y1="180" x2="960" y2="180" />
+                        <text class="label small" x="700" y="175">Boxes + Scores</text>
+
+                        <line class="message" x1="960" y1="220" x2="680" y2="220" />
+                        <text class="label small" x="780" y="215">NMS / Threshold</text>
+
+                        <line class="message" x1="680" y1="260" x2="960" y2="260" />
+                        <text class="label small" x="720" y="255">Detected Objects</text>
+
+                        <rect class="activation" x="920" y="260" width="20" height="120" />
+                        <line class="message" x1="960" y1="300" x2="1160" y2="300" />
+                        <text class="label small" x="980" y="295">Lookup Strategies (Offline DB)</text>
+
+                        <line class="message" x1="960" y1="340" x2="120" y2="340" />
+                        <text class="label small" x="360" y="335">Guidance: Steps + Priority + TTS</text>
+
+                        <!-- Notes -->
+                        <text class="label small" x="40" y="490">Throttle frames (5–8 FPS), prewarm model, reuse buffers</text>
+                    </svg>
+                </div>
+            </div>
+            
+            <!-- New: Data Model mini‑ERD -->
+            <div class="diagram-section">
+                <h3 class="erd-title">Data Model Mini‑ERD</h3>
+                <p class="erd-subtitle">Core entities for offline guidance mapping</p>
+                <div class="erd-container">
+                    <svg id="erd-svg" width="1200" height="420" viewBox="0 0 1200 420" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <marker id="arrowheadERD" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+                                <polygon points="0 0, 10 3.5, 0 7" fill="#95a5a6" />
+                            </marker>
+                        </defs>
+
+                        <!-- Entities -->
+                        <g transform="translate(70,60)">
+                            <rect class="erd-entity erd-header" x="0" y="0" width="240" height="28" rx="8" />
+                            <rect class="erd-entity" x="0" y="28" width="240" height="120" rx="0" />
+                            <text class="label" x="10" y="20">Object</text>
+                            <g class="erd-attr">
+                                <text x="10" y="50">id (PK)</text>
+                                <text x="10" y="70">label</text>
+                                <text x="10" y="90">synonyms[]</text>
+                                <text x="10" y="110">category</text>
+                            </g>
+                        </g>
+
+                        <g transform="translate(430,60)">
+                            <rect class="erd-entity erd-header" x="0" y="0" width="260" height="28" rx="8" />
+                            <rect class="erd-entity" x="0" y="28" width="260" height="140" rx="0" />
+                            <text class="label" x="10" y="20">Strategy</text>
+                            <g class="erd-attr">
+                                <text x="10" y="50">id (PK)</text>
+                                <text x="10" y="70">title</text>
+                                <text x="10" y="90">priority {LOW|MED|HIGH|CRIT}</text>
+                                <text x="10" y="110">steps[]</text>
+                                <text x="10" y="130">disasterId (FK → Disaster)</text>
+                            </g>
+                        </g>
+
+                        <g transform="translate(740,60)">
+                            <rect class="erd-entity erd-header" x="0" y="0" width="240" height="28" rx="8" />
+                            <rect class="erd-entity" x="0" y="28" width="240" height="100" rx="0" />
+                            <text class="label" x="10" y="20">Disaster</text>
+                            <g class="erd-attr">
+                                <text x="10" y="50">id (PK)</text>
+                                <text x="10" y="70">name</text>
+                                <text x="10" y="90">region? (optional)</text>
+                            </g>
+                        </g>
+
+                        <!-- Junction: StrategyRequirement (many-to-many Objects↔Strategies) -->
+                        <g transform="translate(430,240)">
+                            <rect class="erd-entity erd-header" x="0" y="0" width="260" height="28" rx="8" />
+                            <rect class="erd-entity" x="0" y="28" width="260" height="100" rx="0" />
+                            <text class="label" x="10" y="20">StrategyRequirement</text>
+                            <g class="erd-attr">
+                                <text x="10" y="50">strategyId (FK → Strategy)</text>
+                                <text x="10" y="70">objectId (FK → Object)</text>
+                                <text x="10" y="90">required {true|false}</text>
+                            </g>
+                        </g>
+
+                        <!-- Relationships -->
+                        <line class="erd-rel" x1="310" y1="150" x2="430" y2="150" />
+                        <text class="label small" x="330" y="140">Object used by</text>
+                        <line class="erd-rel" x1="560" y1="200" x2="560" y2="240" />
+                        <text class="label small" x="570" y="220">requires</text>
+                        <line class="erd-rel" x1="690" y1="130" x2="740" y2="130" />
+                        <text class="label small" x="695" y="120">belongs to</text>
+
+                        <!-- Notes -->
+                        <text class="label small" x="60" y="380">JSON for MVP → migrate to SQLite in Phase 2. Indices on (disasterId, priority).</text>
+                    </svg>
+                </div>
+            </div>
+        </div>
+        
+        <div class="print-toolbar" onclick="window.print()">🖨️ Print</div>
+        
+        <div class="interactive-demo" onclick="startDemo()">Interactive Demo</div>
+        
+        <script>
+            // Placeholder JavaScript functions for interactivity
+            function animateScreen(element) {
+                element.style.transform = 'scale(1.05)';
+                setTimeout(() => { element.style.transform = 'scale(1)'; }, 300);
+            }
+            
+            function selectDisaster(button) {
+                document.querySelectorAll('.disaster-btn').forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+            }
+            
+            function toggleFlash(button) {
+                button.classList.toggle('active');
+            }
+            function toggleTool(button) {
+                button.classList.toggle('active');
+            }
+        </script>
+    </body>
+</html>
